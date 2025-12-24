@@ -1,0 +1,32 @@
+# Email Templates Directory
+
+This directory contains Handlebars email templates.
+
+## Template Structure
+
+Create your email templates here. Example structure:
+
+```
+templates/
+├── _partials/
+│   ├── header.hbs
+│   ├── footer.hbs
+│   └── button.hbs
+├── welcome.hbs
+├── password-reset.hbs
+└── notification.hbs
+```
+
+## Example Template
+
+```handlebars
+{{> header}}
+
+<h1>Welcome, {{name}}!</h1>
+<p>Thank you for joining {{brandName}}.</p>
+
+{{> button url="https://example.com" text="Get Started"}}
+
+{{> footer}}
+```
+
