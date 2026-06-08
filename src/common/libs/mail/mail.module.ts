@@ -1,6 +1,6 @@
 import { DynamicModule, Global, Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
-import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
+import { HandlebarsAdapter } from '@nestjs-modules/mailer/adapters/handlebars.adapter';
 import { MAIL_MODULE_OPTIONS, MAIL_SERVICE_TOKEN } from "./constants";
 import { MailOptions } from "./types";
 import { MailService } from "./mail.service";

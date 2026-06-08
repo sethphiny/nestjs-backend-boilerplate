@@ -17,6 +17,20 @@ import * as path from 'path';
  * Customize the Swagger documentation, security settings, and middleware as needed.
  */
 async function bootstrap() {
+  const processType = process.env.PROCESS_TYPE || 'all';
+
+  if (processType === 'worker') {
+    // Bootstrap standalone background worker context (no HTTP/Express server)
+    const app = await NestFactory.createApplicationContext(AppModule);
+    
+    // Enable shutdown hooks for graceful worker shutdown (releases Redis locks)
+    app.enableShutdownHooks();
+    
+    console.info(`⚙️ [WORKER]: Standalone background worker process initialized successfully`);
+    return;
+  }
+
+  // Bootstrap full HTTP application server
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   
   // Serve static files from public folder (if needed)

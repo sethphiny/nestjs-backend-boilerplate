@@ -65,11 +65,11 @@ export class MailService {
     }
 
     /**
-     * Send an email
+     * Send an email internally with merged context
      * 
      * @param mail - Email options
      */
-    private async sendMail(mail: ISendMailOptions): Promise<void> {
+    private async executeSendMail(mail: ISendMailOptions): Promise<void> {
         const mergedContext = {
             ...this.baseTemplateContext(),
             ...(mail.context || {}),
@@ -85,7 +85,7 @@ export class MailService {
      * Example: sendWelcomeEmail, sendPasswordResetEmail, etc.
      */
     async sendMail(args: SendMailArgs): Promise<void> {
-        await this.sendMail({
+        await this.executeSendMail({
             from: args.from || this.hostSender(),
             to: args.to,
             cc: args.cc,

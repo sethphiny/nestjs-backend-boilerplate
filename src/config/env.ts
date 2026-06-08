@@ -31,6 +31,14 @@ export const envConfig = () => ({
     },
   },
   
+  // Process type: 'all' (web + workers), 'web' (API only), or 'worker' (standalone background worker)
+  processType: process.env.PROCESS_TYPE || 'all',
+
+  // Queue configurations
+  queue: {
+    concurrency: parseInt(process.env.QUEUE_CONCURRENCY, 10) || 5,
+  },
+  
   // Application configuration
   app: {
     name: process.env.APP_NAME || 'nestjs-app',
